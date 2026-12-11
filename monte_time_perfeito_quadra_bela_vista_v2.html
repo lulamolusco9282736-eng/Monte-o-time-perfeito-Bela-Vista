@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monte Time Perfeito • Quadra Bela Vista V2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fontes de Alto Impacto para a Edição V2 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Black+Ops+One&family=Cinzel+Decorative:wght@700;900&family=Montserrat:wght@400;600;700;800;900&family=Orbitron:wght@600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --v2-bg: #040806;
+      --v2-orange: #f97316;
+      --v2-amber: #fbbf24;
+      --v2-green: #10b981;
+      --v2-lime: #84cc16;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--v2-bg);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Tipografias V2 */
+    .font-impact { font-family: 'Anton', sans-serif; letter-spacing: 0.03em; }
+    .font-military { font-family: 'Black Ops One', cursive; }
+    .font-card { font-family: 'Bebas Neue', sans-serif; }
+    .font-cyber { font-family: 'Orbitron', sans-serif; }
+    .font-royal { font-family: 'Cinzel Decorative', serif; }
+
+    /* Fundo V2: Black Esmeralda + Brilho Laranja Solar */
+    .v2-backdrop {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(249, 115, 22, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 84% 82%, rgba(16, 185, 129, 0.26) 0%, transparent 52%),
+        radial-gradient(circle at 50% 45%, rgba(10, 22, 16, 0.94) 0%, #030604 100%);
+    }
+
+    /* Título Chamativo V2 Laranja & Verde */
+    .v2-title-gradient {
+      background: linear-gradient(180deg, #ffffff 0%, #fde047 32%, #f97316 72%, #22c55e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 5px 22px rgba(249, 115, 22, 0.55));
+    }
+
+    .v2-badge-box {
+      background: linear-gradient(135deg, rgba(6, 18, 12, 0.95) 0%, rgba(28, 16, 6, 0.95) 100%);
+      border: 2px solid rgba(34, 197, 94, 0.65);
+      box-shadow: 0 0 28px rgba(249, 115, 22, 0.35), inset 0 0 16px rgba(16, 185, 129, 0.28);
+    }
+
+    /* Botão Iniciar V2 (Laranja + Verde Esmeralda) */
+    .btn-v2-start {
+      background: linear-gradient(135deg, #ea580c 0%, #f97316 40%, #16a34a 85%, #15803d 100%);
+      background-size: 200% 200%;
+      border: 2px solid #fde047;
+      box-shadow: 0 0 30px rgba(249, 115, 22, 0.65), 0 0 45px rgba(34, 197, 94, 0.45);
+      animation: v2Flow 3.5s ease infinite;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-v2-start:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 0 45px rgba(253, 224, 71, 0.85), 0 0 55px rgba(34, 197, 94, 0.75);
+    }
+    .btn-v2-start:active {
+      transform: scale(0.97);
+    }
+
+    @keyframes v2Flow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ============================================================
+       QUADRA DE FUTSAL LARANJA COM VERDE VIVO (VISTA AÉREA LONGA V2)
+    ============================================================ */
+    .draft-vibe-bg {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(249, 115, 22, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(16, 185, 129, 0.38) 0%, transparent 50%),
+        linear-gradient(160deg, #072616 0%, #091c12 50%, #2a1004 100%);
+    }
+
+    .futsal-court {
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(34, 197, 94, 0.14) 0px,
+          rgba(34, 197, 94, 0.14) 48px,
+          rgba(249, 115, 22, 0.14) 48px,
+          rgba(249, 115, 22, 0.14) 96px
+        ),
+        linear-gradient(180deg, #ea580c 0%, #16a34a 20%, #15803d 50%, #16a34a 80%, #ea580c 100%);
+      border: 4px solid #fb923c;
+      box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.75),
+        0 0 40px rgba(249, 115, 22, 0.55),
+        0 0 30px rgba(34, 197, 94, 0.5),
+        inset 0 0 38px rgba(0, 0, 0, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Linhas da quadra em Laranja & Verde Luminoso */
+    .court-line {
+      border-color: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 12px rgba(253, 224, 71, 0.65);
+    }
+
+    /* Slot de Posição na Quadra */
+    .court-slot {
+      background: rgba(5, 18, 11, 0.88);
+      border: 2.5px dashed #fde047;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .court-slot.slot-eligible {
+      border: 2.5px solid #4ade80;
+      background: linear-gradient(145deg, rgba(6, 78, 59, 0.92), rgba(154, 52, 18, 0.85));
+      box-shadow: 0 0 24px rgba(74, 222, 128, 0.75), inset 0 0 14px rgba(251, 146, 60, 0.45);
+      animation: slotPulseV2 1.2s infinite alternate;
+      cursor: pointer;
+    }
+    .court-slot.slot-eligible:hover {
+      transform: scale(1.06);
+      border-color: #fde047;
+    }
+
+    .court-slot.slot-filled {
+      border: 2px solid #f97316;
+      background: linear-gradient(160deg, #0b1912 0%, #271306 100%);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+    }
+
+    @keyframes slotPulseV2 {
+      from { transform: scale(1); box-shadow: 0 0 14px rgba(74, 222, 128, 0.55); }
+      to { transform: scale(1.03); box-shadow: 0 0 28px rgba(253, 224, 71, 0.9); }
+    }
+
+    /* ============================================================
+       CARTAS DE JOGADORES V2 (COM RARIDADES E RENAN PRIME)
+    ============================================================ */
+    .v2-player-card {
+      background: linear-gradient(165deg, #131c17 0%, #090d0b 58%, #211207 100%);
+      border: 2px solid #f97316;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.85), 0 0 22px rgba(249, 115, 22, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Carta Rara (Miguel GOAT, Victor Lenda, Octávio Supremo, Everton Perigo) */
+    .v2-player-card.rarity-legend {
+      background:
+        radial-gradient(circle at 50% 15%, rgba(251, 191, 36, 0.32) 0%, transparent 55%),
+        linear-gradient(160deg, #063722 0%, #090c0a 52%, #431407 100%);
+      border: 2.5px solid #facc15;
+      box-shadow: 0 0 36px rgba(249, 115, 22, 0.65), 0 0 25px rgba(34, 197, 94, 0.55);
+      animation: rareGlowV2 2s infinite alternate;
+    }
+
+    /* Carta Ultra Rara: RENAN PRIME (Prime Léo - GK 99) */
+    .v2-player-card.rarity-prime {
+      background:
+        radial-gradient(circle at 50% 15%, rgba(253, 224, 71, 0.42) 0%, transparent 55%),
+        radial-gradient(circle at 20% 85%, rgba(16, 185, 129, 0.4) 0%, transparent 50%),
+        linear-gradient(155deg, #1c1004 0%, #051810 50%, #3b1206 100%);
+      border: 3px solid #fde047;
+      box-shadow:
+        0 0 45px rgba(253, 224, 71, 0.8),
+        0 0 35px rgba(16, 185, 129, 0.7),
+        inset 0 0 24px rgba(249, 115, 22, 0.45);
+      animation: primeAura 1.5s infinite alternate;
+    }
+
+    @keyframes rareGlowV2 {
+      from { box-shadow: 0 0 24px rgba(249, 115, 22, 0.5), 0 0 16px rgba(34, 197, 94, 0.4); }
+      to { box-shadow: 0 0 42px rgba(250, 204, 21, 0.85), 0 0 32px rgba(34, 197, 94, 0.75); }
+    }
+
+    @keyframes primeAura {
+      from { transform: scale(1); box-shadow: 0 0 32px rgba(253, 224, 71, 0.7), 0 0 24px rgba(16, 185, 129, 0.6); }
+      to { transform: scale(1.015); box-shadow: 0 0 55px rgba(253, 224, 71, 1), 0 0 42px rgba(249, 115, 22, 0.9); }
+    }
+
+    .v2-player-card.rarity-bronze {
+      background: linear-gradient(165deg, #1b1613 0%, #0c0a09 65%, #1e1612 100%);
+      border: 2px solid #92400e;
+    }
+
+    /* Botão Pular V2 (Laranja & Verde Chamativo - Limite 2 vezes) */
+    .btn-v2-skip {
+      background: linear-gradient(135deg, #7c2d12 0%, #ea580c 45%, #15803d 100%);
+      background-size: 200% 200%;
+      border: 2px solid #fde047;
+      box-shadow: 0 0 22px rgba(249, 115, 22, 0.55), 0 0 25px rgba(34, 197, 94, 0.4);
+      animation: v2Flow 3s ease infinite;
+      transition: all 0.22s ease;
+    }
+    .btn-v2-skip:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 0 34px rgba(253, 224, 71, 0.85), 0 0 38px rgba(34, 197, 94, 0.65);
+    }
+    .btn-v2-skip:disabled {
+      background: #111613;
+      border-color: rgba(148, 163, 184, 0.25);
+      box-shadow: none;
+      opacity: 0.45;
+      cursor: not-allowed;
+      animation: none;
+    }
+
+    /* Texto Gradiente Vibrante V2 */
+    .text-v2-neon {
+      background: linear-gradient(90deg, #fde047, #f97316, #4ade80, #fde047);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineSlide 3s linear infinite;
+    }
+    @keyframes shineSlide {
+      to { background-position: 200% center; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.93) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* ============================================================
+       ANIMAÇÃO SURPRESA EXCLUSIVA PARA NOTA 10.0
+    ============================================================ */
+    .ten-surprise-overlay {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(253, 224, 71, 0.35) 0%, rgba(249, 115, 22, 0.45) 38%, rgba(5, 46, 22, 0.96) 85%);
+      animation: surpriseFlashIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes surpriseFlashIn {
+      0% { opacity: 0; transform: scale(1.18); filter: brightness(2.5); }
+      100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+    }
+
+    .surprise-shockwave {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 9999px;
+      border: 4px solid #fde047;
+      box-shadow: 0 0 50px #f97316, inset 0 0 40px #4ade80;
+      animation: shockwaveExpand 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      pointer-events: none;
+    }
+
+    @keyframes shockwaveExpand {
+      0% { transform: scale(0.3); opacity: 1; }
+      100% { transform: scale(4.2); opacity: 0; }
+    }
+
+    .surprise-crown-spin {
+      animation: crownHeroFloat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes crownHeroFloat {
+      0%, 100% { transform: translateY(0) scale(1) rotate(-3deg); }
+      50% { transform: translateY(-14px) scale(1.1) rotate(3deg); }
+    }
+  </style>
+</head>
+<body class="v2-backdrop text-white selection:bg-orange-500 selection:text-black">
+
+  <!-- Canvas de Partículas Laranja/Verde & Confetes -->
+  <canvas id="arena-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Botão de Som -->
+  <button id="sound-toggle" onclick="toggleSound()"
+    class="fixed top-3 right-3 z-50 bg-black/75 border border-orange-500/50 hover:border-emerald-400 text-orange-200 px-3 py-2 rounded-full text-xs sm:text-sm font-bold backdrop-blur-md flex items-center gap-1.5 shadow-lg transition cursor-pointer">
+    <span id="sound-icon">🔊</span>
+    <span class="hidden sm:inline" id="sound-label">Som ON</span>
+  </button>
+
+  <!-- =========================================================
+       TELA 1: INÍCIO V2 (MONTE TIME PERFEITO QUADRA BELA VISTA V2)
+  ========================================================== -->
+  <section id="screen-start" class="relative z-10 min-h-screen flex flex-col justify-between items-center px-4 py-8 sm:py-10 overflow-hidden">
+
+    <!-- Logo Decorativa Canto Superior Esquerdo: Quadra Bela Vista Arena V2 -->
+    <div class="pointer-events-none fixed top-4 left-4 opacity-35 sm:opacity-55 animate-float">
+      <svg class="w-20 h-24 sm:w-28 sm:h-32" viewBox="0 0 120 140" fill="none">
+        <path d="M60 6L108 24V66C108 99 87 124 60 134C33 124 12 99 12 66V24L60 6Z" fill="#07130d" stroke="#f97316" stroke-width="3"/>
+        <rect x="34" y="34" width="52" height="68" rx="4" fill="#052e16" stroke="#4ade80" stroke-width="2"/>
+        <line x1="34" y1="68" x2="86" y2="68" stroke="#f97316" stroke-width="1.8"/>
+        <circle cx="60" cy="68" r="10" stroke="#fde047" stroke-width="1.8"/>
+        <text x="60" y="116" text-anchor="middle" fill="#fde047" font-family="Orbitron" font-size="11" font-weight="900">BV • V2</text>
+      </svg>
+    </div>
+
+    <!-- Logo Decorativa Canto Superior Direito: Escudo Futsal V2 -->
+    <div class="pointer-events-none fixed top-14 right-4 opacity-30 sm:opacity-50 animate-float" style="animation-delay: 1.4s;">
+      <svg class="w-20 h-24 sm:w-28 sm:h-32" viewBox="0 0 120 140" fill="none">
+        <polygon points="60,8 106,36 106,96 60,130 14,96 14,36" fill="#180c04" stroke="#22c55e" stroke-width="3"/>
+        <circle cx="60" cy="66" r="22" fill="#062818" stroke="#f97316" stroke-width="2.5"/>
+        <text x="60" y="72" text-anchor="middle" fill="#fde047" font-family="Black Ops One" font-size="16">V2</text>
+      </svg>
+    </div>
+
+    <!-- Silhueta Decorativa Canto Inferior Esquerdo: Goleiro Fazendo Defesa Espetacular -->
+    <div class="pointer-events-none fixed bottom-2 left-1 sm:left-4 opacity-30 sm:opacity-50">
+      <svg class="w-36 h-36 sm:w-52 sm:h-52" viewBox="0 0 200 200" fill="none">
+        <circle cx="95" cy="110" r="72" fill="#16a34a" opacity="0.18"/>
+        <path d="M56 76C63 76 68 81 68 88C68 95 63 100 56 100C49 100 44 95 44 88C44 81 49 76 56 76ZM74 86L116 62L144 46L150 56L122 76L98 98L134 128L124 138L84 112L54 144L44 134L72 98L58 88L74 86Z"
+              fill="#07120c" stroke="#f97316" stroke-width="2.4"/>
+        <circle cx="158" cy="42" r="11" fill="#1c0d04" stroke="#fde047" stroke-width="2.2"/>
+      </svg>
+    </div>
+
+    <!-- Silhueta Decorativa Canto Inferior Direito: Pivô / Ala Batendo Chapada -->
+    <div class="pointer-events-none fixed bottom-2 right-1 sm:right-4 opacity-30 sm:opacity-50">
+      <svg class="w-36 h-36 sm:w-52 sm:h-52" viewBox="0 0 200 200" fill="none">
+        <circle cx="105" cy="112" r="70" fill="#ea580c" opacity="0.18"/>
+        <path d="M104 42C111 42 116 48 116 55C116 62 111 68 104 68C97 68 92 62 92 55C92 48 97 42 104 42ZM82 76L116 78L142 62L149 72L120 94L114 126L142 158L130 166L102 136L82 168L70 162L88 122L74 96L52 104L47 92L82 76Z"
+              fill="#07120c" stroke="#4ade80" stroke-width="2.4"/>
+      </svg>
+    </div>
+
+    <!-- Tag Superior V2 -->
+    <div class="mt-3 sm:mt-5 text-center z-10">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-cyber tracking-wider uppercase bg-black/80 border border-orange-500/60 text-amber-300 shadow-[0_0_20px_rgba(249,115,22,0.35)]">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+        Edição Futsal V2 • Draft de Escalacão
+      </span>
+    </div>
+
+    <!-- Centro da Tela Inicial V2 -->
+    <div class="max-w-3xl mx-auto text-center my-auto px-3 z-10 animate-pop">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-xl bg-gradient-to-r from-orange-600 to-emerald-600 text-black font-military text-xs sm:text-sm tracking-widest uppercase mb-3 shadow-lg">
+        ⚡ VERSÃO 2 • MODO TIME COMPLETO ⚡
+      </div>
+
+      <p class="font-royal text-lg sm:text-2xl font-bold text-emerald-300 mb-1 drop-shadow-[0_2px_10px_rgba(16,185,129,0.65)]">
+        Seja bem vindo(a) ao
+      </p>
+
+      <h1 class="font-impact text-4xl sm:text-6xl md:text-7xl leading-none tracking-wide v2-title-gradient mb-4">
+        Monte Time Perfeito
+      </h1>
+
+      <div class="inline-block v2-badge-box rounded-2xl px-6 py-3 sm:px-9 sm:py-4 mb-7">
+        <span class="font-royal text-xl sm:text-3xl md:text-4xl font-black bg-gradient-to-r from-amber-300 via-orange-400 to-emerald-400 bg-clip-text text-transparent">
+          Quadra Bela Vista V2
+        </span>
+      </div>
+
+      <p class="max-w-xl mx-auto text-sm sm:text-base text-emerald-100/85 mb-8 leading-relaxed">
+        Sorteie os craques da resenha e escale os <span class="text-orange-400 font-bold">5 titulares</span> da quadra:
+        <span class="text-amber-300 font-bold">GK, Fixo, 2 Alas e Pivô</span>! Monte o esquadrão mais forte e tente alcançar a perfeição!
+      </p>
+
+      <!-- Botão Iniciar V2 -->
+      <div class="flex flex-col items-center gap-3">
+        <button onclick="startV2Transition()" class="btn-v2-start rounded-2xl px-11 py-4 sm:px-14 sm:py-5 cursor-pointer group">
+          <span class="font-military text-2xl sm:text-3xl tracking-wider text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+            Iniciar V2
+          </span>
+        </button>
+        <span class="text-xs text-amber-300/80 font-cyber tracking-widest">
+          24 CRAQUES NO ELENCO • 5 POSIÇÕES NA QUADRA • 2 PULOS
+        </span>
+      </div>
+    </div>
+
+    <div class="text-center text-xs text-emerald-400/60 z-10">
+      Quadra Bela Vista V2 • Arena Laranja & Verde
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TELA DE TRANSIÇÃO V2
+  ========================================================== -->
+  <section id="screen-transition" class="hidden fixed inset-0 z-40 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center px-4 text-center">
+    <div class="animate-pop">
+      <div class="text-emerald-400 font-cyber text-xs sm:text-sm tracking-[0.3em] uppercase mb-3">
+        Aquecendo na Quadra Bela Vista V2...
+      </div>
+      <h2 class="font-impact text-4xl sm:text-6xl md:text-7xl text-v2-neon mb-4">
+        Começar os Drafts V2!
+      </h2>
+      <div class="w-52 sm:w-72 h-2 mx-auto bg-emerald-950 rounded-full overflow-hidden border border-orange-500/50">
+        <div id="transition-bar" class="h-full bg-gradient-to-r from-orange-500 via-yellow-400 to-emerald-400 w-0 transition-all duration-1000"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TELA 2: DRAFT DE TIME V2 (CARTA SORTEADA + QUADRA LARANJA & VERDE)
+  ========================================================== -->
+  <section id="screen-draft" class="hidden draft-vibe-bg relative z-10 min-h-screen flex flex-col justify-between px-3 sm:px-6 py-4 max-w-6xl mx-auto">
+
+    <!-- Cabeçalho do Draft V2 -->
+    <header class="flex flex-wrap items-center justify-between gap-2 bg-emerald-950/85 border-2 border-orange-400/70 rounded-2xl px-4 py-3 backdrop-blur-md shadow-[0_0_25px_rgba(249,115,22,0.35)]">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-orange-500 text-black font-military text-xs">V2</span>
+          <h2 class="font-impact text-xl sm:text-2xl text-v2-neon leading-none">
+            Monte Time Perfeito • Bela Vista
+          </h2>
+        </div>
+        <p class="text-xs text-emerald-200/85 mt-1">
+          Sorteie um amigo e clique na <span class="text-amber-300 font-bold">posição iluminada na quadra</span> para escalá-lo!
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="bg-emerald-950/80 border border-orange-500/50 rounded-xl px-3.5 py-1.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-amber-300 font-cyber">Escalados</div>
+          <div id="team-progress-counter" class="font-card text-2xl text-emerald-400 leading-none">0 / 5</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Conteúdo Principal: Carta Sorteada (Topo) + Quadra Vista Aérea Bem Larga (Embaixo) -->
+    <main class="flex flex-col gap-5 my-4 items-center w-full">
+
+      <!-- BLOCO SUPERIOR: JOGADOR SORTEADO + BOTÃO PULAR (2X) -->
+      <div class="w-full max-w-2xl flex flex-col items-center">
+        <div class="w-full">
+          <!-- Status da Roleta -->
+          <div id="spin-status" class="text-center mb-2">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-cyber uppercase tracking-wider bg-orange-500/20 border border-orange-400 text-amber-300">
+              Girando roleta...
+            </span>
+          </div>
+
+          <!-- Carta do Craque Sorteado (Sem atributos, focado em Overall + Posições + Título) -->
+          <div id="drawn-card" class="v2-player-card rounded-3xl p-5 transition-all duration-300">
+            <!-- Topo: OVR Gigante + Tag V2 -->
+            <div class="flex items-start justify-between border-b border-orange-500/30 pb-3.5 mb-3.5">
+              <div class="flex items-center gap-3.5">
+                <div class="bg-black/80 border-2 border-amber-400 rounded-2xl px-4 py-2 text-center min-w-[82px] shadow-inner">
+                  <div id="drawn-ovr" class="font-card text-5xl sm:text-6xl text-white leading-none">--</div>
+                  <div class="font-card text-sm text-amber-400 tracking-widest leading-none mt-0.5">OVR</div>
+                </div>
+                <div>
+                  <div id="drawn-rarity-badge" class="inline-block text-[10px] font-cyber uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 mb-1">
+                    BELA VISTA V2
+                  </div>
+                  <h3 id="drawn-name" class="font-impact text-3xl sm:text-4xl text-white tracking-wide leading-none">
+                    ???
+                  </h3>
+                  <p id="drawn-title" class="font-royal text-sm sm:text-base font-bold text-amber-300 mt-1">
+                    Sorteando...
+                  </p>
+                </div>
+              </div>
+
+              <!-- Emblema V2 -->
+              <div class="w-11 h-12 rounded-xl bg-black/80 border border-emerald-400/40 flex flex-col items-center justify-center shrink-0">
+                <span class="text-orange-400 font-military text-xs">BV</span>
+                <span class="text-[9px] text-emerald-400 font-cyber font-bold">V2</span>
+              </div>
+            </div>
+
+            <!-- Posições que este jogador joga na Quadra -->
+            <div class="bg-black/60 border border-emerald-500/30 rounded-2xl p-3.5 mb-3">
+              <div class="text-[11px] font-cyber uppercase tracking-wider text-emerald-300 mb-2 flex items-center justify-between">
+                <span>Posições na Quadra:</span>
+                <span id="drawn-primary-hint" class="text-amber-300 font-bold"></span>
+              </div>
+              <div id="drawn-positions-badges" class="flex flex-wrap gap-2">
+                <!-- Preenchido via JS -->
+              </div>
+            </div>
+
+            <!-- Instrução para escalar -->
+            <div id="pick-instruction" class="text-center text-xs sm:text-sm text-amber-200 bg-orange-500/15 border border-orange-400/35 rounded-xl py-2 px-3 mb-3.5 font-semibold">
+              Aguarde a roleta parar...
+            </div>
+
+            <!-- Botão Pular Jogador (Limite de 2 vezes por partida) -->
+            <button id="btn-skip-player" type="button" onclick="skipCurrentPlayer()" disabled
+              class="btn-v2-skip w-full rounded-2xl py-3 px-4 flex items-center justify-between cursor-pointer">
+              <div class="flex items-center gap-2.5 text-left">
+                <span class="text-xl sm:text-2xl">⏭️</span>
+                <div>
+                  <span id="skip-btn-title" class="font-royal text-base sm:text-lg font-black text-yellow-200 block leading-none">
+                    Pular Jogador
+                  </span>
+                  <span id="skip-btn-sub" class="text-[11px] text-amber-100/90 font-medium block mt-0.5">
+                    Troque por outro craque da lista
+                  </span>
+                </div>
+              </div>
+              <span id="skip-counter-badge" class="font-cyber text-xs font-black px-3 py-1.5 rounded-xl bg-black/80 border border-amber-400 text-amber-300 shrink-0">
+                Pulos: 2/2
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOCO INFERIOR: QUADRA DE FUTSAL VISTA DE CIMA (BEM LARGA E LONGA) -->
+      <div class="w-full flex flex-col items-center">
+        <div class="w-full">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
+            <span class="font-cyber text-xs uppercase tracking-widest text-yellow-300 font-bold drop-shadow">
+              🏟️ Quadra Bela Vista • Vista Aérea Realista (GK • Fixo • Alas • Pivô)
+            </span>
+            <span class="font-cyber text-xs text-white bg-black/60 px-3 py-1 rounded-full border border-orange-400/60">
+              OVR Médio: <strong id="live-team-ovr" class="text-yellow-300 text-sm">--</strong>
+            </span>
+          </div>
+
+          <!-- QUADRA VERTICAL GRANDE OLHANDO DE CIMA (TOPO: ATAQUE PIVÔ -> BASE: GOL GK, SEM SCROLL HORIZONTAL) -->
+          <div class="w-full max-w-2xl mx-auto">
+            <div class="futsal-court rounded-3xl px-4 py-8 sm:px-8 sm:py-10 w-full min-h-[620px] sm:min-h-[700px] flex flex-col justify-between items-center relative">
+
+              <!-- Marcações Aéreas Reais de Futsal Vertical (Linhas laterais, meio de quadra, áreas, marcas de pênalti e 10m) -->
+              <div class="pointer-events-none absolute inset-3.5 border-[3px] court-line rounded-2xl"></div>
+              <!-- Linha do Meio de Quadra (Horizontal) -->
+              <div class="pointer-events-none absolute left-3.5 right-3.5 top-1/2 -translate-y-1/2 border-t-[3px] court-line"></div>
+              <!-- Círculo Central e Ponto Central -->
+              <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 sm:w-40 sm:h-40 rounded-full border-[3px] court-line"></div>
+              <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-white shadow-[0_0_12px_#fde047]"></div>
+
+              <!-- Área Superior (Ataque / Pivô) + Trave + Marca de Pênalti (6m) + Tiro Livre (10m) -->
+              <div class="pointer-events-none absolute top-3.5 left-1/2 -translate-x-1/2 w-48 sm:w-60 h-24 sm:h-28 border-b-[3px] border-x-[3px] court-line rounded-b-full"></div>
+              <div class="pointer-events-none absolute top-1 left-1/2 -translate-x-1/2 w-20 h-3 border-2 border-white bg-white/30 rounded-b"></div>
+              <div class="pointer-events-none absolute top-[95px] sm:top-[115px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-white"></div>
+              <div class="pointer-events-none absolute top-[150px] sm:top-[175px] left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-yellow-300"></div>
+
+              <!-- Área Inferior (Defesa / GK) + Trave + Marca de Pênalti (6m) + Tiro Livre (10m) -->
+              <div class="pointer-events-none absolute bottom-3.5 left-1/2 -translate-x-1/2 w-48 sm:w-60 h-24 sm:h-28 border-t-[3px] border-x-[3px] court-line rounded-t-full"></div>
+              <div class="pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2 w-20 h-3 border-2 border-white bg-white/30 rounded-t"></div>
+              <div class="pointer-events-none absolute bottom-[95px] sm:bottom-[115px] left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-white"></div>
+              <div class="pointer-events-none absolute bottom-[150px] sm:bottom-[175px] left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-yellow-300"></div>
+
+              <!-- Escanteios (4 cantos) -->
+              <div class="pointer-events-none absolute top-3.5 left-3.5 w-6 h-6 border-b-[3px] border-r-[3px] court-line rounded-br-full"></div>
+              <div class="pointer-events-none absolute top-3.5 right-3.5 w-6 h-6 border-b-[3px] border-l-[3px] court-line rounded-bl-full"></div>
+              <div class="pointer-events-none absolute bottom-3.5 left-3.5 w-6 h-6 border-t-[3px] border-r-[3px] court-line rounded-tr-full"></div>
+              <div class="pointer-events-none absolute bottom-3.5 right-3.5 w-6 h-6 border-t-[3px] border-l-[3px] court-line rounded-tl-full"></div>
+
+              <!-- LINHA 1 (TOPO - ATAQUE): PIVÔ -->
+              <div class="relative z-10 w-full flex justify-center">
+                <div id="slot-PIVO" onclick="assignToSlot('PIVO')" class="court-slot rounded-2xl p-3 sm:p-3.5 w-44 sm:w-52 text-center">
+                  <!-- Preenchido via JS -->
+                </div>
+              </div>
+
+              <!-- LINHA 2 (MEIO / LADOS): ALA ESQUERDA & ALA DIREITA -->
+              <div class="relative z-10 w-full flex items-center justify-between gap-2 sm:gap-4 px-1 sm:px-3">
+                <div id="slot-ALA_ESQ" onclick="assignToSlot('ALA_ESQ')" class="court-slot rounded-2xl p-3 sm:p-3.5 w-[47%] max-w-[205px] text-center">
+                  <!-- Preenchido via JS -->
+                </div>
+                <div id="slot-ALA_DIR" onclick="assignToSlot('ALA_DIR')" class="court-slot rounded-2xl p-3 sm:p-3.5 w-[47%] max-w-[205px] text-center">
+                  <!-- Preenchido via JS -->
+                </div>
+              </div>
+
+              <!-- LINHA 3 (DEFESA): FIXO -->
+              <div class="relative z-10 w-full flex justify-center">
+                <div id="slot-FIXO" onclick="assignToSlot('FIXO')" class="court-slot rounded-2xl p-3 sm:p-3.5 w-44 sm:w-52 text-center">
+                  <!-- Preenchido via JS -->
+                </div>
+              </div>
+
+              <!-- LINHA 4 (BASE - GOL): GK -->
+              <div class="relative z-10 w-full flex justify-center">
+                <div id="slot-GK" onclick="assignToSlot('GK')" class="court-slot rounded-2xl p-3 sm:p-3.5 w-44 sm:w-52 text-center">
+                  <!-- Preenchido via JS -->
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Rodapé de Dicas V2 -->
+    <footer class="bg-emerald-950/85 border border-orange-400/50 rounded-2xl px-4 py-2.5 text-xs text-white flex flex-wrap items-center justify-between gap-2">
+      <span>Dica V2: Cartas <strong class="text-yellow-300">raríssimas e secretas</strong> estão escondidas na roleta!</span>
+      <span class="font-cyber text-[11px] text-yellow-300 font-bold">Quadra Oficial Laranja & Verde</span>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       ANIMAÇÃO SURPRESA CINEMATOGRÁFICA (EXCLUSIVA NOTA 10.0)
+  ========================================================== -->
+  <div id="surprise-ten-modal" class="hidden fixed inset-0 z-50 ten-surprise-overlay backdrop-blur-xl flex flex-col items-center justify-center px-4 text-center overflow-hidden">
+    <div class="surprise-shockwave"></div>
+    <div class="surprise-shockwave" style="animation-delay: 0.75s;"></div>
+    <div class="surprise-shockwave" style="animation-delay: 1.5s;"></div>
+
+    <div class="relative z-10 max-w-2xl mx-auto animate-pop">
+      <div class="surprise-crown-spin text-6xl sm:text-8xl mb-3 drop-shadow-[0_0_30px_rgba(253,224,71,1)]">
+        👑🏆⚡
+      </div>
+      <div class="inline-block px-4 py-1.5 rounded-full bg-black/85 border-2 border-yellow-300 text-yellow-300 font-cyber text-xs sm:text-sm tracking-[0.25em] uppercase mb-3 shadow-xl">
+        LENDÁRIO • DESBLOQUEADO • NOTA 10.0
+      </div>
+      <h2 class="font-impact text-5xl sm:text-7xl md:text-8xl text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.95)] leading-none mb-3">
+        TIME PERFEITO!
+      </h2>
+      <p class="font-royal text-xl sm:text-3xl font-black text-yellow-200 mb-4 drop-shadow">
+        Imortais da Quadra Bela Vista V2
+      </p>
+      <p class="text-sm sm:text-base text-white/95 max-w-lg mx-auto mb-7 bg-black/55 border border-yellow-300/40 rounded-2xl p-4">
+        Você desafiou todas as probabilidades raríssimas da roleta e reuniu o quinteto máximo da história da Bela Vista!
+      </p>
+      <button onclick="closeTenSurprise()"
+        class="btn-v2-start rounded-2xl px-8 py-4 font-military text-xl sm:text-2xl text-white cursor-pointer">
+        🔥 Ver Meu Time Nota 10!
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TELA 3: RESULTADO FINAL DO TIME V2 & NOTA JUSTA DA IA (0 A 10)
+  ========================================================== -->
+  <section id="screen-result" class="hidden relative z-10 min-h-screen flex flex-col items-center justify-center px-4 py-8">
+    <div class="max-w-4xl w-full mx-auto animate-pop">
+
+      <!-- Banner de Perfeição Nota 10 -->
+      <div id="perfection-banner" class="hidden mb-6 rounded-3xl p-5 sm:p-6 text-center bg-gradient-to-r from-orange-950 via-emerald-950 to-orange-950 border-2 border-yellow-400 shadow-[0_0_50px_rgba(253,224,71,0.7)]">
+        <div class="text-3xl sm:text-5xl mb-2">🏆🔥⚽👑</div>
+        <h2 class="font-royal text-2xl sm:text-4xl font-black text-v2-neon mb-2">
+          PARABÉNS! ESQUADRÃO PERFEITO 10/10!
+        </h2>
+        <p class="text-sm sm:text-base text-amber-200 font-medium max-w-xl mx-auto">
+          Você montou uma seleção histórica da Quadra Bela Vista V2! Nenhum time da cidade aguenta bater de frente com esse quinteto titular!
+        </p>
+      </div>
+
+      <div class="text-center mb-6">
+        <span class="inline-block px-4 py-1 rounded-full text-xs font-cyber uppercase tracking-widest bg-emerald-950/80 border border-orange-400/50 text-amber-300 mb-2">
+          Análise Oficial da IA • Quadra Bela Vista V2
+        </span>
+        <h2 class="font-impact text-3xl sm:text-5xl text-v2-neon">
+          Seu Time Está Escalado!
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Resumo da Quadra Titular Montada (7 cols) -->
+        <div class="lg:col-span-7 futsal-court rounded-3xl p-5 flex flex-col justify-between">
+          <div class="flex items-center justify-between bg-black/75 border border-orange-500/40 rounded-2xl px-4 py-2.5 mb-4">
+            <div>
+              <span class="text-[10px] font-cyber uppercase text-emerald-400 block">Quinteto Titular</span>
+              <span class="font-impact text-xl text-white tracking-wide">Seleção Bela Vista V2</span>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] font-cyber uppercase text-amber-300 block">OVR DO TIME</span>
+              <span id="final-team-ovr" class="font-card text-4xl text-white leading-none">94</span>
+            </div>
+          </div>
+
+          <!-- Lista dos 5 Escalados na Quadra -->
+          <div id="final-lineup-list" class="space-y-2.5 relative z-10">
+            <!-- Preenchido via JS -->
+          </div>
+
+          <div class="mt-4 pt-2.5 border-t border-orange-500/30 text-center text-[11px] font-cyber text-amber-300/90 uppercase tracking-widest">
+            Quadra Bela Vista V2 • Futsal Oficial
+          </div>
+        </div>
+
+        <!-- Painel da Nota Justa 0 a 10 + Botões (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col justify-between bg-black/85 border-2 border-emerald-500/50 rounded-3xl p-5 sm:p-6 backdrop-blur-xl shadow-[0_0_35px_rgba(16,185,129,0.28)]">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-cyber text-xs uppercase tracking-widest text-emerald-300">Nota do Time</span>
+              <span id="grade-tag" class="px-3 py-1 rounded-full text-xs font-bold bg-orange-600/30 border border-orange-400 text-amber-200">
+                Veredito IA
+              </span>
+            </div>
+
+            <div class="flex items-baseline gap-2 my-2">
+              <span id="ai-score-number" class="font-impact text-6xl sm:text-7xl text-v2-neon leading-none">
+                8.5
+              </span>
+              <span class="font-impact text-2xl sm:text-3xl text-emerald-400">/ 10</span>
+            </div>
+
+            <div class="w-full h-3 bg-emerald-950 rounded-full overflow-hidden border border-orange-500/40 mb-4">
+              <div id="ai-score-bar" class="h-full bg-gradient-to-r from-orange-500 via-yellow-400 to-emerald-400 transition-all duration-1000" style="width: 0%"></div>
+            </div>
+
+            <div class="bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-4 space-y-2.5">
+              <h4 id="ai-verdict-title" class="font-impact text-xl text-amber-300 tracking-wide">
+                Time Forte!
+              </h4>
+              <p id="ai-verdict-text" class="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
+                Analisando...
+              </p>
+              <div id="ai-missing-points" class="pt-2 border-t border-emerald-500/20 text-xs text-amber-200/90 space-y-1">
+                <!-- Motivos do que faltou para o 10 -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Botões Finais -->
+          <div class="grid grid-cols-1 gap-3 mt-6">
+            <button onclick="restartV2Draft()"
+              class="btn-v2-start w-full py-3.5 px-4 rounded-2xl font-military text-lg tracking-wider text-white cursor-pointer">
+              🔄 Montar Outro Time V2
+            </button>
+            <button onclick="goToStartScreen()"
+              class="w-full py-3 px-4 rounded-2xl font-impact text-lg tracking-wide bg-black/90 hover:bg-emerald-950/70 text-emerald-300 border border-emerald-500/50 transition cursor-pointer">
+              🏠 Voltar do Início
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* =========================================================================
+       1. ELENCO OFICIAL V2 DA QUADRA BELA VISTA (20 JOGADORES, POSIÇÕES & RARIDADES)
+       Posições válidas na quadra: 'GK', 'FIXO', 'ALA', 'PIVO'
+       - Lendas/Craques com chance BEM baixa (raríssimos, mas possíveis!)
+    ========================================================================= */
+    const PLAYERS_V2 = [
+      // --- GOLEIROS (GK) ---
+      {
+        id: 'renan_prime',
+        name: 'Renan Prime',
+        title: 'Prime Léo',
+        ovr: 99,
+        positions: ['GK'],
+        primaryPos: 'GK',
+        rarity: 'prime',
+        weight: 0.35 // O mais raríssimo do jogo, mas possível!
+      },
+      {
+        id: 'everton',
+        name: 'Everton',
+        title: 'Perigo',
+        ovr: 95,
+        positions: ['GK'],
+        primaryPos: 'GK',
+        rarity: 'legend',
+        weight: 0.65 // Raríssimo, melhor GK normal
+      },
+      {
+        id: 'sorriso',
+        name: 'Sorriso',
+        title: 'Paredão da Quadra',
+        ovr: 85,
+        positions: ['GK'],
+        primaryPos: 'GK',
+        rarity: 'common',
+        weight: 7.5
+      },
+      {
+        id: 'choco',
+        name: 'Choco',
+        title: 'Muralha Fechada',
+        ovr: 88,
+        positions: ['GK'],
+        primaryPos: 'GK',
+        rarity: 'common',
+        weight: 5.5
+      },
+      {
+        id: 'italo',
+        name: 'Ítalo',
+        title: 'Gato no Gol',
+        ovr: 89,
+        positions: ['GK'],
+        primaryPos: 'GK',
+        rarity: 'common',
+        weight: 5.0
+      },
+      {
+        id: 'tutu_gk',
+        name: 'Tutu',
+        title: 'Frangueiro da Resenha',
+        ovr: 52,
+        positions: ['GK', 'FIXO'],
+        primaryPos: 'GK',
+        rarity: 'bronze',
+        weight: 7.5
+      },
+
+      // --- CRAQUES RARÍSSIMOS DE LINHA ---
+      {
+        id: 'miguel',
+        name: 'Miguel',
+        title: 'GOAT',
+        ovr: 93,
+        positions: ['ALA', 'PIVO'],
+        primaryPos: 'ALA',
+        rarity: 'legend',
+        weight: 0.55 // Raríssimo
+      },
+      {
+        id: 'victor',
+        name: 'Victor',
+        title: 'Lenda',
+        ovr: 90,
+        positions: ['ALA'],
+        primaryPos: 'ALA',
+        rarity: 'legend',
+        weight: 0.65 // Raríssimo
+      },
+      {
+        id: 'octavio',
+        name: 'Octávio',
+        title: 'Supremo',
+        ovr: 88,
+        positions: ['ALA'],
+        primaryPos: 'ALA',
+        rarity: 'legend',
+        weight: 0.75 // Raríssimo
+      },
+
+      // --- JOGADORES DE LINHA ESPECIFICADOS ---
+      {
+        id: 'renan',
+        name: 'Renan',
+        title: 'Matador / Coringa',
+        ovr: 82,
+        positions: ['PIVO', 'FIXO'],
+        primaryPos: 'PIVO', // Faz fixo e pivô, porém é mais pivô
+        rarity: 'common',
+        weight: 8.5
+      },
+      {
+        id: 'ryan_bruno',
+        name: 'Ryan Bruno',
+        title: 'Pivô Trombador',
+        ovr: 79,
+        positions: ['PIVO'],
+        primaryPos: 'PIVO',
+        rarity: 'common',
+        weight: 8.2
+      },
+      {
+        id: 'samir',
+        name: 'Samir',
+        title: 'Tanque Pivô',
+        ovr: 78,
+        positions: ['PIVO'],
+        primaryPos: 'PIVO',
+        rarity: 'common',
+        weight: 8.2
+      },
+      {
+        id: 'walify',
+        name: 'Walify',
+        title: 'Maestro da Defesa',
+        ovr: 81,
+        positions: ['FIXO'],
+        primaryPos: 'FIXO',
+        rarity: 'common',
+        weight: 8.0
+      },
+      {
+        id: 'robinho',
+        name: 'Robinho',
+        title: 'Flecha Versátil',
+        ovr: 87,
+        positions: ['FIXO', 'ALA', 'PIVO'],
+        primaryPos: 'ALA',
+        rarity: 'common',
+        weight: 7.2
+      },
+      {
+        id: 'luis_gustavo',
+        name: 'Luís Gustavo',
+        title: 'Motor Completo',
+        ovr: 86,
+        positions: ['FIXO', 'ALA', 'PIVO'],
+        primaryPos: 'FIXO',
+        rarity: 'common',
+        weight: 7.2
+      },
+      {
+        id: 'lulinha',
+        name: 'Lulinha',
+        title: 'Ala Liso',
+        ovr: 84,
+        positions: ['ALA'],
+        primaryPos: 'ALA',
+        rarity: 'common',
+        weight: 7.8
+      },
+      {
+        id: 'matheus',
+        name: 'Matheus',
+        title: 'Ala Dinâmico',
+        ovr: 81,
+        positions: ['ALA'],
+        primaryPos: 'ALA',
+        rarity: 'common',
+        weight: 7.8
+      },
+      {
+        id: 'anthony',
+        name: 'Anthony',
+        title: 'Liso',
+        ovr: 89,
+        positions: ['ALA'],
+        primaryPos: 'ALA',
+        rarity: 'common',
+        weight: 5.2
+      },
+      {
+        id: 'tulio',
+        name: 'Túlio',
+        title: 'Volante Incansável',
+        ovr: 77,
+        positions: ['FIXO', 'ALA'],
+        primaryPos: 'FIXO',
+        rarity: 'common',
+        weight: 8.0
+      },
+      {
+        id: 'natan',
+        name: 'Natan',
+        title: 'Carrapato',
+        ovr: 75,
+        positions: ['FIXO'],
+        primaryPos: 'FIXO',
+        rarity: 'common',
+        weight: 8.0
+      },
+      {
+        id: 'ruan',
+        name: 'Ruan',
+        title: 'Ala Driblador',
+        ovr: 76,
+        positions: ['ALA'],
+        primaryPos: 'ALA',
+        rarity: 'common',
+        weight: 8.2
+      },
+      {
+        id: 'vini',
+        name: 'Vini',
+        title: 'Ala Foguete',
+        ovr: 74,
+        positions: ['ALA'],
+        primaryPos: 'ALA',
+        rarity: 'common',
+        weight: 8.2
+      },
+      {
+        id: 'joao_negao',
+        name: 'João Negão',
+        title: 'Raça Pura',
+        ovr: 55,
+        positions: ['PIVO', 'FIXO'],
+        primaryPos: 'PIVO',
+        rarity: 'bronze',
+        weight: 7.5
+      }
+    ];
+
+    /* Definição dos 5 Slots da Quadra de Futsal */
+    const COURT_SLOTS_META = [
+      { key: 'GK', label: 'GK (Goleiro)', roleType: 'GK' },
+      { key: 'FIXO', label: 'FIXO', roleType: 'FIXO' },
+      { key: 'ALA_ESQ', label: 'ALA ESQUERDA', roleType: 'ALA' },
+      { key: 'ALA_DIR', label: 'ALA DIREITA', roleType: 'ALA' },
+      { key: 'PIVO', label: 'PIVÔ', roleType: 'PIVO' }
+    ];
+
+    /* =========================================================================
+       2. ESTADO DO JOGO V2
+    ========================================================================= */
+    let v2State = {
+      skipsLeft: 2,
+      maxSkips: 2,
+      isSpinning: false,
+      currentPlayer: null,
+      appearanceCount: {}, // Limita no máximo 2 aparições (1 repetição) com chance reduzida
+      lineup: {
+        GK: null,
+        FIXO: null,
+        ALA_ESQ: null,
+        ALA_DIR: null,
+        PIVO: null
+      },
+      soundEnabled: true,
+      confettiActive: false
+    };
+
+    /* =========================================================================
+       3. SISTEMA DE SOM SINTETIZADO (WEB AUDIO API)
+    ========================================================================= */
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, type = 'sine', dur = 0.12, vol = 0.1, delay = 0) {
+      if (!v2State.soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + delay + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + dur + 0.02);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      v2State.soundEnabled = !v2State.soundEnabled;
+      document.getElementById('sound-icon').textContent = v2State.soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = v2State.soundEnabled ? 'Som ON' : 'Som OFF';
+      if (v2State.soundEnabled) playTone(580, 'sine', 0.1, 0.08, 0);
+    }
+
+    function playSpinTick() {
+      playTone(300 + Math.random() * 160, 'triangle', 0.045, 0.04, 0);
+    }
+
+    function playRevealSound(rarity) {
+      if (rarity === 'prime') {
+        // Fanfarra épica para Renan Prime (Prime Léo 99)
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+          playTone(f, 'triangle', 0.25, 0.14, i * 0.08);
+        });
+      } else if (rarity === 'legend') {
+        [493.88, 659.25, 880, 1174.66].forEach((f, i) => {
+          playTone(f, 'triangle', 0.2, 0.12, i * 0.08);
+        });
+      } else if (rarity === 'bronze') {
+        playTone(220, 'sawtooth', 0.18, 0.08, 0);
+        playTone(170, 'sawtooth', 0.24, 0.09, 0.1);
+      } else {
+        playTone(460, 'triangle', 0.12, 0.09, 0);
+        playTone(620, 'triangle', 0.18, 0.1, 0.07);
+      }
+    }
+
+    function playAssignSound() {
+      playTone(587.33, 'sine', 0.12, 0.11, 0);
+      playTone(880, 'triangle', 0.22, 0.13, 0.08);
+    }
+
+    function playSkipSound() {
+      playTone(500, 'sawtooth', 0.09, 0.08, 0);
+      playTone(360, 'sawtooth', 0.11, 0.08, 0.07);
+      playTone(640, 'triangle', 0.16, 0.1, 0.14);
+    }
+
+    /* =========================================================================
+       4. NAVEGAÇÃO ENTRE TELAS
+    ========================================================================= */
+    function hideAllScreens() {
+      document.getElementById('screen-start').classList.add('hidden');
+      document.getElementById('screen-transition').classList.add('hidden');
+      document.getElementById('screen-draft').classList.add('hidden');
+      document.getElementById('screen-result').classList.add('hidden');
+    }
+
+    function goToStartScreen() {
+      v2State.confettiActive = false;
+      document.getElementById('surprise-ten-modal').classList.add('hidden');
+      hideAllScreens();
+      document.getElementById('screen-start').classList.remove('hidden');
+    }
+
+    function closeTenSurprise() {
+      document.getElementById('surprise-ten-modal').classList.add('hidden');
+    }
+
+    function startV2Transition() {
+      getAudioCtx();
+      playTone(440, 'triangle', 0.14, 0.1, 0);
+      playTone(660, 'triangle', 0.22, 0.12, 0.09);
+
+      hideAllScreens();
+      const trans = document.getElementById('screen-transition');
+      const bar = document.getElementById('transition-bar');
+      trans.classList.remove('hidden');
+      bar.style.width = '0%';
+
+      setTimeout(() => { bar.style.width = '100%'; }, 50);
+      setTimeout(() => { initV2Draft(); }, 1200);
+    }
+
+    function restartV2Draft() {
+      v2State.confettiActive = false;
+      startV2Transition();
+    }
+
+    /* =========================================================================
+       5. LÓGICA DO DRAFT DE TIME V2 (SEM REPETIÇÃO + POSIÇÕES NA QUADRA)
+    ========================================================================= */
+    function initV2Draft() {
+      hideAllScreens();
+      document.getElementById('screen-draft').classList.remove('hidden');
+
+      v2State.skipsLeft = v2State.maxSkips;
+      v2State.isSpinning = false;
+      v2State.currentPlayer = null;
+      v2State.appearanceCount = {};
+      v2State.lineup = {
+        GK: null,
+        FIXO: null,
+        ALA_ESQ: null,
+        ALA_DIR: null,
+        PIVO: null
+      };
+
+      updateSkipUI();
+      renderCourtSlots();
+      spinNextPlayer();
+    }
+
+    /* Retorna o conjunto de tipos de posição que ainda têm vagas abertas na quadra */
+    function getOpenRoles() {
+      const open = new Set();
+      COURT_SLOTS_META.forEach(slot => {
+        if (!v2State.lineup[slot.key]) {
+          open.add(slot.roleType);
+        }
+      });
+      return open;
+    }
+
+    /* Retorna IDs dos jogadores já escalados no time (para nunca repetir o mesmo amigo) */
+    function getDraftedPlayerIds() {
+      const ids = new Set();
+      Object.values(v2State.lineup).forEach(p => {
+        if (p) ids.add(p.id);
+      });
+      return ids;
+    }
+
+    /* Sorteia um jogador elegível para pelo menos 1 vaga aberta na quadra
+       - Nunca repete no time já escalado
+       - Caso pule ou caia de novo na roleta, pode aparecer no máximo 2 vezes no total,
+         mas com peso bem menor na segunda vez para ser difícil repetir */
+    function pickEligiblePlayer(excludeId = null) {
+      const openRoles = getOpenRoles();
+      const draftedIds = getDraftedPlayerIds();
+
+      let pool = PLAYERS_V2.filter(p =>
+        !draftedIds.has(p.id) &&
+        p.id !== excludeId &&
+        (v2State.appearanceCount[p.id] || 0) < 2 &&
+        p.positions.some(pos => openRoles.has(pos))
+      );
+
+      // Fallback caso o único elegível seja o excludeId ou já tenha aparecido 2x
+      if (pool.length === 0) {
+        pool = PLAYERS_V2.filter(p =>
+          !draftedIds.has(p.id) &&
+          p.positions.some(pos => openRoles.has(pos))
+        );
+      }
+
+      const weightedPool = pool.map(p => {
+        const seen = v2State.appearanceCount[p.id] || 0;
+        // Se já apareceu 1 vez, reduz o peso para 28% (difícil repetir, máximo 2x)
+        const adjustedWeight = seen >= 1 ? p.weight * 0.28 : p.weight;
+        return { player: p, weight: adjustedWeight };
+      });
+
+      const totalWeight = weightedPool.reduce((sum, item) => sum + item.weight, 0);
+      let roll = Math.random() * totalWeight;
+      for (const item of weightedPool) {
+        roll -= item.weight;
+        if (roll <= 0) return item.player;
+      }
+      return weightedPool[weightedPool.length - 1].player;
+    }
+
+    /* Atualiza o botão Pular (2 pulos por partida) */
+    function updateSkipUI() {
+      const btn = document.getElementById('btn-skip-player');
+      const titleEl = document.getElementById('skip-btn-title');
+      const subEl = document.getElementById('skip-btn-sub');
+      const badgeEl = document.getElementById('skip-counter-badge');
+      if (!btn) return;
+
+      const hasSkips = v2State.skipsLeft > 0;
+      btn.disabled = v2State.isSpinning || !hasSkips;
+      badgeEl.textContent = `Pulos: ${v2State.skipsLeft}/${v2State.maxSkips}`;
+
+      if (!hasSkips) {
+        titleEl.textContent = 'Sem Pulos (0/2)';
+        titleEl.className = 'font-royal text-base sm:text-lg font-black text-slate-400 block leading-none';
+        subEl.textContent = 'Você já usou seus 2 pulos nesta partida';
+        badgeEl.className = 'font-cyber text-xs font-black px-3 py-1.5 rounded-xl bg-black/70 border border-slate-600 text-slate-400 shrink-0';
+      } else {
+        titleEl.textContent = 'Pular Jogador';
+        titleEl.className = 'font-royal text-base sm:text-lg font-black text-yellow-200 block leading-none';
+        subEl.textContent = v2State.isSpinning ? 'Aguarde a roleta...' : 'Troque por outro craque da lista';
+        badgeEl.className = 'font-cyber text-xs font-black px-3 py-1.5 rounded-xl bg-black/80 border border-amber-400 text-amber-300 shrink-0';
+      }
+    }
+
+    function skipCurrentPlayer() {
+      if (v2State.isSpinning || v2State.skipsLeft <= 0 || !v2State.currentPlayer) return;
+      v2State.skipsLeft--;
+      playSkipSound();
+      updateSkipUI();
+      spinNextPlayer(true);
+    }
+
+    /* Gira a roleta para sortear o próximo craque */
+    function spinNextPlayer(wasSkipped = false) {
+      v2State.isSpinning = true;
+      v2State.currentPlayer = null;
+      updateSkipUI();
+      renderCourtSlots();
+
+      document.getElementById('spin-status').innerHTML = `
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-cyber uppercase tracking-wider bg-orange-500/25 border border-orange-400 text-amber-300 animate-pulse">
+          ${wasSkipped ? '⏭️ Pulado! Sorteando próximo craque...' : '🎰 Sorteando craque da Bela Vista V2...'}
+        </span>`;
+      document.getElementById('pick-instruction').textContent = 'Aguarde a roleta parar...';
+
+      const prevId = arguments[1] || null;
+      const targetPlayer = pickEligiblePlayer(prevId);
+      const totalTicks = 18;
+      let tick = 0;
+
+      function step() {
+        tick++;
+        playSpinTick();
+
+        if (tick < totalTicks) {
+          const preview = PLAYERS_V2[Math.floor(Math.random() * PLAYERS_V2.length)];
+          renderDrawnPlayerCard(preview, true);
+          const delay = 45 + Math.pow(tick / totalTicks, 2.1) * 180;
+          setTimeout(step, delay);
+        } else {
+          v2State.isSpinning = false;
+          v2State.currentPlayer = targetPlayer;
+          v2State.appearanceCount[targetPlayer.id] = (v2State.appearanceCount[targetPlayer.id] || 0) + 1;
+          playRevealSound(targetPlayer.rarity);
+          renderDrawnPlayerCard(targetPlayer, false);
+          renderCourtSlots();
+          updateSkipUI();
+
+          const statusEl = document.getElementById('spin-status');
+          if (targetPlayer.rarity === 'prime') {
+            statusEl.innerHTML = `
+              <span class="inline-block px-3.5 py-1 rounded-full text-xs font-cyber font-black uppercase tracking-wider bg-yellow-400 text-black shadow-[0_0_20px_rgba(253,224,71,0.9)]">
+                👑 ULTRA RARO! RENAN PRIME (PRIME LÉO) 👑
+              </span>`;
+          } else if (targetPlayer.rarity === 'legend') {
+            statusEl.innerHTML = `
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-cyber uppercase tracking-wider bg-amber-500/30 border border-yellow-400 text-yellow-300">
+                🔥 CARTA RARA DA BELA VISTA!
+              </span>`;
+          } else {
+            statusEl.innerHTML = `
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-cyber uppercase tracking-wider bg-emerald-500/25 border border-emerald-400 text-emerald-300">
+                ⚽ CRAQUE SORTEADO
+              </span>`;
+          }
+
+          document.getElementById('pick-instruction').textContent =
+            `Clique na posição verde piscando na quadra para escalar ${targetPlayer.name}!`;
+        }
+      }
+
+      step();
+    }
+
+    /* Renderiza a carta do jogador sorteado na tela */
+    function renderDrawnPlayerCard(player, isPreview) {
+      const card = document.getElementById('drawn-card');
+      card.classList.remove('rarity-legend', 'rarity-prime', 'rarity-bronze');
+      if (player.rarity === 'prime') card.classList.add('rarity-prime');
+      else if (player.rarity === 'legend') card.classList.add('rarity-legend');
+      else if (player.rarity === 'bronze') card.classList.add('rarity-bronze');
+
+      document.getElementById('drawn-ovr').textContent = player.ovr;
+      document.getElementById('drawn-name').textContent = player.name;
+      document.getElementById('drawn-title').textContent = player.title;
+
+      const badge = document.getElementById('drawn-rarity-badge');
+      if (player.rarity === 'prime') {
+        badge.textContent = '★ PRIME LÉO • 99 ★';
+        badge.className = 'inline-block text-[10px] font-cyber uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-yellow-400 text-black font-black mb-1';
+      } else if (player.rarity === 'legend') {
+        badge.textContent = '★ RARO • ELITE ★';
+        badge.className = 'inline-block text-[10px] font-cyber uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-orange-500 text-black font-black mb-1';
+      } else if (player.rarity === 'bronze') {
+        badge.textContent = 'RESENHA V2';
+        badge.className = 'inline-block text-[10px] font-cyber uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-900/70 text-amber-200 border border-amber-600/50 mb-1';
+      } else {
+        badge.textContent = 'BELA VISTA V2';
+        badge.className = 'inline-block text-[10px] font-cyber uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 mb-1';
+      }
+
+      // Indicação de posição principal quando joga em mais de uma (ex: Renan é Fixo e Pivô, mais Pivô)
+      const hintEl = document.getElementById('drawn-primary-hint');
+      if (player.positions.length > 1) {
+        hintEl.textContent = `Principal: ${player.primaryPos === 'PIVO' ? 'PIVÔ' : player.primaryPos}`;
+      } else {
+        hintEl.textContent = 'Posição Única';
+      }
+
+      const badgesContainer = document.getElementById('drawn-positions-badges');
+      badgesContainer.innerHTML = player.positions.map(pos => {
+        const label = pos === 'PIVO' ? 'PIVÔ' : pos;
+        const isMain = pos === player.primaryPos;
+        return `
+          <span class="px-3 py-1 rounded-xl font-cyber text-xs font-bold tracking-wider ${
+            isMain
+              ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-black shadow'
+              : 'bg-emerald-900/80 text-emerald-200 border border-emerald-500/50'
+          }">
+            ${label}${isMain && player.positions.length > 1 ? ' ★' : ''}
+          </span>
+        `;
+      }).join('');
+    }
+
+    /* Renderiza os 5 slots na quadra laranja e verde */
+    function renderCourtSlots() {
+      const filledPlayers = Object.values(v2State.lineup).filter(Boolean);
+      document.getElementById('team-progress-counter').textContent = `${filledPlayers.length} / 5`;
+
+      if (filledPlayers.length > 0) {
+        const avg = Math.round(filledPlayers.reduce((s, p) => s + p.ovr, 0) / filledPlayers.length);
+        document.getElementById('live-team-ovr').textContent = avg;
+      } else {
+        document.getElementById('live-team-ovr').textContent = '--';
+      }
+
+      const activePlayer = !v2State.isSpinning ? v2State.currentPlayer : null;
+
+      COURT_SLOTS_META.forEach(slotMeta => {
+        const el = document.getElementById(`slot-${slotMeta.key}`);
+        const assignedPlayer = v2State.lineup[slotMeta.key];
+        el.classList.remove('slot-eligible', 'slot-filled');
+
+        if (assignedPlayer) {
+          el.classList.add('slot-filled');
+          const ovrColor = assignedPlayer.rarity === 'prime'
+            ? 'text-yellow-300'
+            : assignedPlayer.rarity === 'legend'
+              ? 'text-amber-400'
+              : 'text-emerald-400';
+
+          el.innerHTML = `
+            <div class="flex items-center justify-between border-b border-orange-500/30 pb-1 mb-1">
+              <span class="font-cyber text-[10px] font-bold text-orange-300">${slotMeta.label}</span>
+              <span class="font-card text-xl leading-none ${ovrColor}">${assignedPlayer.ovr}</span>
+            </div>
+            <div class="font-impact text-base sm:text-lg text-white leading-tight truncate">${assignedPlayer.name}</div>
+            <div class="text-[10px] text-amber-300/90 font-semibold truncate">${assignedPlayer.title}</div>
+          `;
+        } else {
+          const canPlaceHere = activePlayer && activePlayer.positions.includes(slotMeta.roleType);
+          if (canPlaceHere) {
+            el.classList.add('slot-eligible');
+          }
+
+          el.innerHTML = `
+            <div class="font-cyber text-[10px] sm:text-xs font-bold ${canPlaceHere ? 'text-yellow-300' : 'text-orange-300/80'}">
+              ${slotMeta.label}
+            </div>
+            <div class="font-card text-lg sm:text-xl ${canPlaceHere ? 'text-emerald-300' : 'text-white/30'} mt-0.5">
+              ${canPlaceHere ? '+ ESCALAR AQUI' : 'VAGA ABERTA'}
+            </div>
+          `;
+        }
+      });
+    }
+
+    /* Escala o jogador sorteado na posição clicada da quadra */
+    function assignToSlot(slotKey) {
+      if (v2State.isSpinning || !v2State.currentPlayer) return;
+      if (v2State.lineup[slotKey]) return;
+
+      const slotMeta = COURT_SLOTS_META.find(s => s.key === slotKey);
+      if (!slotMeta) return;
+
+      const player = v2State.currentPlayer;
+      if (!player.positions.includes(slotMeta.roleType)) return;
+
+      v2State.lineup[slotKey] = player;
+      v2State.currentPlayer = null;
+      playAssignSound();
+      renderCourtSlots();
+
+      const totalFilled = Object.values(v2State.lineup).filter(Boolean).length;
+      if (totalFilled >= 5) {
+        setTimeout(() => {
+          showV2FinalResult();
+        }, 480);
+      } else {
+        spinNextPlayer(false);
+      }
+    }
+
+    /* =========================================================================
+       6. AVALIAÇÃO JUSTA DA IA (0 A 10) DO TIME MONTADO V2
+    ========================================================================= */
+    function evaluateV2Squad() {
+      const lineup = v2State.lineup;
+      const players = Object.values(lineup);
+      const avgOVR = players.reduce((s, p) => s + p.ovr, 0) / 5;
+
+      // Avaliação 100% justa e criteriosa: analisa cada posição, encaixe tático e nível de elite
+      let positionFitBonus = 0;
+      let eliteCount = 0;
+      const missingReasons = [];
+
+      COURT_SLOTS_META.forEach(slot => {
+        const p = lineup[slot.key];
+        if (p.primaryPos === slot.roleType) {
+          positionFitBonus += 0.1;
+        } else {
+          missingReasons.push(`• <strong>${p.name}</strong> improvisado de ${slot.label}, mas rende 100% mesmo é como <strong>${p.primaryPos === 'PIVO' ? 'PIVÔ' : p.primaryPos}</strong>.`);
+        }
+
+        if (p.ovr >= 90) {
+          eliteCount++;
+        }
+
+        if (p.ovr < 75) {
+          missingReasons.push(`• <strong>${p.name} (OVR ${p.ovr})</strong> na vaga de ${slot.label} pesou bastante contra a nota do quinteto.`);
+        } else if (p.ovr < 86) {
+          missingReasons.push(`• <strong>${p.name} (${p.ovr})</strong> faz um bom papel em ${slot.label}, mas um time Nota 10 exige craque 86+ no setor.`);
+        } else if (p.ovr < 90) {
+          missingReasons.push(`• <strong>${p.name} (${p.ovr})</strong> é muito forte em ${slot.label}, faltando só uma lenda 90+ ali para a perfeição máxima.`);
+        }
+      });
+
+      // Escala rigorosa e justa baseada na média real do quinteto (52 a 93+)
+      let rawScore = ((avgOVR - 52) / (92.4 - 52)) * 9.4 + positionFitBonus;
+
+      // Critério justo para o 10.0 perfeito:
+      // 1) Todos os 5 titulares na posição principal exata
+      // 2) Nenhum titular abaixo de 86 de OVR
+      // 3) Pelo menos 3 lendas/craques 90+ no time
+      // 4) Média geral do quinteto >= 91.6
+      const hasWeakLink = players.some(p => p.ovr < 86);
+      const perfectFitAll = COURT_SLOTS_META.every(slot => lineup[slot.key].primaryPos === slot.roleType);
+      let finalNote;
+      if (!hasWeakLink && perfectFitAll && eliteCount >= 3 && avgOVR >= 91.6) {
+        finalNote = 10.0;
+      } else {
+        finalNote = Math.min(9.9, Math.max(1.0, Number(rawScore.toFixed(1))));
+      }
+
+      return {
+        avgOVR: Math.round(avgOVR),
+        note: finalNote,
+        missingReasons
+      };
+    }
+
+    function showV2FinalResult() {
+      hideAllScreens();
+      document.getElementById('screen-result').classList.remove('hidden');
+
+      const evalData = evaluateV2Squad();
+      document.getElementById('final-team-ovr').textContent = evalData.avgOVR;
+      document.getElementById('ai-score-number').textContent = evalData.note.toFixed(1);
+
+      setTimeout(() => {
+        document.getElementById('ai-score-bar').style.width = `${evalData.note * 10}%`;
+      }, 120);
+
+      // Renderiza a lista do quinteto escalado
+      const listEl = document.getElementById('final-lineup-list');
+      listEl.innerHTML = COURT_SLOTS_META.map(slot => {
+        const p = v2State.lineup[slot.key];
+        const badgeStyle = p.rarity === 'prime'
+          ? 'border-yellow-400 bg-yellow-400/15'
+          : p.rarity === 'legend'
+            ? 'border-orange-400 bg-orange-500/15'
+            : 'border-emerald-500/40 bg-black/75';
+
+        return `
+          <div class="rounded-2xl px-4 py-2.5 border ${badgeStyle} flex items-center justify-between backdrop-blur-md">
+            <div class="flex items-center gap-3">
+              <span class="px-2.5 py-1 rounded-lg bg-orange-500/20 border border-orange-400/40 font-cyber text-[10px] font-bold text-amber-300 w-24 text-center">
+                ${slot.label}
+              </span>
+              <div>
+                <div class="font-impact text-lg text-white leading-none">${p.name}</div>
+                <div class="text-xs text-emerald-300 font-semibold">${p.title}</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="font-card text-3xl text-white leading-none">${p.ovr}</span>
+              <span class="block font-cyber text-[9px] text-amber-400">OVR</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const banner = document.getElementById('perfection-banner');
+      const verdictTitle = document.getElementById('ai-verdict-title');
+      const verdictText = document.getElementById('ai-verdict-text');
+      const missingBox = document.getElementById('ai-missing-points');
+      const gradeTag = document.getElementById('grade-tag');
+
+      if (evalData.note >= 10.0) {
+        banner.classList.remove('hidden');
+        document.getElementById('surprise-ten-modal').classList.remove('hidden');
+        gradeTag.textContent = 'PERFEIÇÃO 10/10';
+        verdictTitle.textContent = '👑 TIME IMBATÍVEL NA BELA VISTA V2!';
+        verdictText.textContent = 'Você acertou todas as posições e reuniu as maiores lendas da quadra no mesmo quinteto. Nota 10 máxima merecida!';
+        missingBox.innerHTML = `<div class="text-yellow-300 font-bold">✨ Escalação perfeita! Nenhuma falha tática ou técnica!</div>`;
+        v2State.confettiActive = true;
+        [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((n, i) => playTone(n, 'triangle', 0.3, 0.15, i * 0.11));
+      } else {
+        banner.classList.add('hidden');
+        document.getElementById('surprise-ten-modal').classList.add('hidden');
+        if (evalData.note >= 8.7) {
+          gradeTag.textContent = 'ESQUADRÃO ELITE';
+          verdictTitle.textContent = 'Time muito forte, quase Nota 10!';
+          verdictText.textContent = `Com OVR médio ${evalData.avgOVR}, seu time amassa na quadra, mas veja o que faltou para cravar o 10 perfeito:`;
+        } else if (evalData.note >= 7.0) {
+          gradeTag.textContent = 'TIME COMPETITIVO';
+          verdictTitle.textContent = 'Dá jogo bom, mas faltou peça rara!';
+          verdictText.textContent = `Seu quinteto fechou com OVR médio ${evalData.avgOVR}. Confira os pontos que impediram uma nota maior:`;
+        } else {
+          gradeTag.textContent = 'TIME DA RESENHA';
+          verdictTitle.textContent = 'Faltou sorte no sorteio V2!';
+          verdictText.textContent = `Com OVR médio ${evalData.avgOVR}, o time sofreu na escalação. Veja o que puxou a nota para baixo:`;
+        }
+        missingBox.innerHTML = evalData.missingReasons.slice(0, 4).join('<br>');
+        playRevealSound(evalData.note >= 8.5 ? 'legend' : 'common');
+      }
+    }
+
+    /* =========================================================================
+       7. PARTÍCULAS DE FUNDO (LARANJA & VERDE) + CONFETES NOTA 10
+    ========================================================================= */
+    const canvas = document.getElementById('arena-canvas');
+    const ctx = canvas.getContext('2d');
+    let sparks = [];
+    let confettis = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initSparks();
+    }
+
+    function initSparks() {
+      const count = Math.min(110, Math.floor((canvas.width * canvas.height) / 13000));
+      sparks = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.6,
+        vy: -(Math.random() * 0.35 + 0.08),
+        alpha: Math.random() * 0.65 + 0.2,
+        isOrange: Math.random() > 0.5
+      }));
+    }
+
+    function animateArena() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (const sp of sparks) {
+        sp.y += sp.vy;
+        if (sp.y < 0) {
+          sp.y = canvas.height;
+          sp.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fillStyle = sp.isOrange
+          ? `rgba(249, 115, 22, ${sp.alpha})`
+          : `rgba(52, 211, 153, ${sp.alpha})`;
+        ctx.fill();
+      }
+
+      if (v2State.confettiActive) {
+        const colors = ['#fde047', '#f97316', '#22c55e', '#ffffff'];
+        while (confettis.length < 95) {
+          confettis.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * -canvas.height,
+            w: Math.random() * 8 + 5,
+            h: Math.random() * 5 + 3,
+            vy: Math.random() * 2.6 + 1.5,
+            vx: (Math.random() - 0.5) * 1.6,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.12,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+        for (const c of confettis) {
+          c.x += c.vx;
+          c.y += c.vy;
+          c.rot += c.vrot;
+          if (c.y > canvas.height + 20) {
+            c.y = -15;
+            c.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          ctx.restore();
+        }
+      } else {
+        confettis = [];
+      }
+
+      requestAnimationFrame(animateArena);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = function () {
+      resizeCanvas();
+      animateArena();
+    };
+  </script>
+</body>
+</html>
